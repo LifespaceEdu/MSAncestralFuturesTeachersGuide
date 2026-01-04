@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancestral Futures: Middle School Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Avenir', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #e94560;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #e94560;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #f4a261;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .mission-statement {
+            background: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .curriculum-info {
+            background: rgba(244, 162, 97, 0.15);
+            border: 2px solid #f4a261;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .curriculum-info h3 {
+            color: #f4a261;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background: rgba(15, 52, 96, 0.4);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-item strong {
+            color: #f4a261;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .progress-tracker {
+            position: sticky;
+            top: 20px;
+            background: rgba(15, 52, 96, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e94560;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            background: rgba(22, 33, 62, 0.6);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560 0%, #f4a261 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .stage-container {
+            margin: 30px 0;
+        }
+
+        .stage {
+            background: rgba(15, 52, 96, 0.4);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid #0f3460;
+        }
+
+        .stage-header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .stage-header:hover {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        }
+
+        .stage-header h2 {
+            color: #f4a261;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .stage-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .status-not-started {
+            background: rgba(128, 128, 128, 0.3);
+            color: #999;
+        }
+
+        .status-complete {
+            background: rgba(46, 213, 115, 0.3);
+            color: #2ed573;
+        }
+
+        .stage-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .stage.expanded .stage-content {
+            max-height: 10000px;
+            padding: 20px;
+        }
+
+        .stage.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .expand-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s;
+            color: #f4a261;
+        }
+
+        .teacher-script {
+            background: rgba(233, 69, 96, 0.15);
+            border: 2px solid #e94560;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .teacher-script h3 {
+            color: #e94560;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-script h3::before {
+            content: "🎤";
+        }
+
+        .script-text {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            font-style: italic;
+            border-left: 3px solid #e94560;
+        }
+
+        .teacher-action {
+            background: rgba(244, 162, 97, 0.15);
+            border: 2px solid #f4a261;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .teacher-action h3 {
+            color: #f4a261;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-action h3::before {
+            content: "📋";
+        }
+
+        .student-action {
+            background: rgba(46, 213, 115, 0.15);
+            border: 2px solid #2ed573;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .student-action h3 {
+            color: #2ed573;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-action h3::before {
+            content: "✏️";
+        }
+
+        .materials-box {
+            background: rgba(138, 43, 226, 0.15);
+            border: 2px solid #8a2be2;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .materials-box h3 {
+            color: #8a2be2;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .materials-box h3::before {
+            content: "📦";
+        }
+
+        .key-concepts {
+            background: rgba(0, 191, 255, 0.15);
+            border: 2px solid #00bfff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .key-concepts h3 {
+            color: #00bfff;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .key-concepts h3::before {
+            content: "💡";
+        }
+
+        .concept-tag {
+            display: inline-block;
+            background: rgba(0, 191, 255, 0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 0.9em;
+            color: #00bfff;
+        }
+
+        .teacher-check {
+            background: rgba(255, 165, 0, 0.15);
+            border: 2px solid orange;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .teacher-check h3 {
+            color: orange;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-check h3::before {
+            content: "✓";
+        }
+
+        .path-selector {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .path-card {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(15, 52, 96, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #0f3460;
+        }
+
+        .path-card h4 {
+            color: #f4a261;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .category-box {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #f4a261;
+        }
+
+        .category-box h4 {
+            color: #f4a261;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .resource-list {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .resource-list ul, .resource-list ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .resource-list li {
+            margin: 8px 0;
+            color: #e8e8e8;
+        }
+
+        .warning-box {
+            background: rgba(255, 69, 0, 0.2);
+            border: 2px solid #ff4500;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .warning-box h4 {
+            color: #ff4500;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .reading-passage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .reading-card {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f4a261;
+        }
+
+        .reading-card h5 {
+            color: #f4a261;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .reading-card p {
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .artifact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .artifact-card {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0f3460;
+        }
+
+        .artifact-card h5 {
+            color: #f4a261;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-complete {
+            background: #2ed573;
+            color: white;
+        }
+
+        .btn-complete:hover {
+            background: #26c363;
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .workbook-ref {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px dashed #ffd700;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .workbook-ref::before {
+            content: "📓";
+            font-size: 2em;
+        }
+
+        .workbook-ref strong {
+            color: #ffd700;
+        }
+
+        .time-estimate {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #e94560;
+            margin-left: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: #f4a261;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Resource Portal */
+        .resource-portal {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 500;
+        }
+
+        .portal-button {
+            background: linear-gradient(135deg, #e94560 0%, #f4a261 100%);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px 0 0 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            box-shadow: -3px 3px 10px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+
+        .portal-button:hover {
+            transform: translateX(-5px);
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.7);
+        }
+
+        .portal-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-left: 3px solid #e94560;
+            padding: 30px;
+            overflow-y: auto;
+            transition: right 0.3s;
+            z-index: 999;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .portal-panel.open {
+            right: 0;
+        }
+
+        .close-portal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            color: #e94560;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .stage-card {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .stage-card:hover {
+            border-color: #f4a261;
+            transform: translateX(-5px);
+        }
+
+        .stage-card.completed {
+            border-color: #2ed573;
+        }
+
+        .stage-card h4 {
+            color: #f4a261;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .stage-card .stage-status-text {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .stage-status-text.not-started {
+            background: rgba(128, 128, 128, 0.3);
+            color: #999;
+        }
+
+        .stage-status-text.complete {
+            background: rgba(46, 213, 115, 0.3);
+            color: #2ed573;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .stage-header h2 {
+                font-size: 1.1em;
+            }
+
+            .portal-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .resource-portal {
+                right: 10px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ancestral Futures & Freedom Dreaming</h1>
+            <p class="tagline">Middle School Teacher's Guide</p>
+            <p class="subtitle">Grades 5-9 | Ages 11-15</p>
+        </header>
+
+        <div class="mission-statement">
+            <h2 style="color: #e94560; margin-bottom: 15px;">About This Curriculum</h2>
+            <p><strong>Freedom Dreaming</strong> is a concept from Dr. Bettina Love—the bold act of imagining a world where systems of oppression have been dismantled. In this curriculum, middle school students create stories about futures where oppressed peoples are thriving, powerful, and free.</p>
+            <p style="margin-top: 10px;">Through research, storytelling, and creative expression, students practice noticing injustice and imagining liberated worlds.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #f4a261;">"If you can't imagine it, you can't build it."</p>
+        </div>
+
+        <div class="curriculum-info">
+            <h3>Curriculum Overview</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Session Length</strong>
+                    20-25 minute blocks (can be split across multiple days/weeks)
+                </div>
+                <div class="info-item">
+                    <strong>Duration</strong>
+                    Flexible: 4-8 weeks depending on pacing
+                </div>
+                <div class="info-item">
+                    <strong>Student Materials</strong>
+                    Accompanying Student Workbook with templates and reading passages
+                </div>
+                <div class="info-item">
+                    <strong>Final Outcome</strong>
+                    Students create a complete Freedom Dream story in their chosen medium
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-tracker">
+            <h3 style="color: #e94560; margin-bottom: 10px;">Teaching Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+            </div>
+            <p style="margin-top: 10px; text-align: center;">
+                <span id="completedStages">0</span> of 11 stages complete
+            </p>
+        </div>
+
+        <div class="stage-container">
+
+            <!-- STAGE 1 -->
+            <div class="stage" id="stage1">
+                <div class="stage-header" onclick="toggleStage('stage1')">
+                    <h2>Stage 1: Understanding Freedom Dreaming <span class="time-estimate">20-25 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage1Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+                    
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "We're going to create a story about the future—but not just any future. A future where oppressed peoples are thriving, powerful, and free. This is called Freedom Dreaming, an idea from Dr. Bettina Love. It means imagining a world where unfair systems have been destroyed or never existed. If you can't imagine it, you can't build it."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Does</h3>
+                        <div class="resource-list">
+                            <ol>
+                                <li><strong>Show Black Panther clip</strong> (Wakanda reveal scene)
+                                    <br>Ask: "What's MISSING from this picture that we usually see in history books?"
+                                    <br>Answer: <em>Colonization</em>
+                                    <br>Explain: "This is Afrofuturism—imagining a reality where Africans were able to thrive without the oppression of colonizers"
+                                </li>
+                                <li style="margin-top: 15px;"><strong>Show Indigenous Futurism art</strong>
+                                    <br>Examples: Solomon Enos (Polyfantastica), Nation of Hawaii futurist concepts
+                                    <br>Ask: "How does this look 'Hawaiian' but also 'Future'?"
+                                    <br>Look for: Traditional patterns on space suits, traditional farming in space, etc.
+                                </li>
+                                <li style="margin-top: 15px;"><strong>Explain the concept:</strong>
+                                    <br>"These aren't just fantasy—they're visions of what could be real"
+                                    <br>"Your job is to imagine a future for a community where their culture isn't just preserved—it's the advanced technology solving tomorrow's problems"
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="key-concepts">
+                        <h3>Key Concepts Introduced</h3>
+                        <span class="concept-tag">Freedom Dreaming</span>
+                        <span class="concept-tag">Afrofuturism</span>
+                        <span class="concept-tag">Indigenous Futurism</span>
+                        <span class="concept-tag">"Thriving, not just surviving"</span>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <p>Watches and participates in discussion</p>
+                        <p style="margin-top: 10px;">Lists 3 cultural elements (a tool, a food, a value) they want to see in the year 3000</p>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 1 worksheet (page 4)
+                            <br>"Three Cultural Elements for the Year 3000"
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Video clip from Black Panther (Wakanda reveal)</li>
+                                <li>Images of Indigenous Futurism art (Solomon Enos recommended)</li>
+                                <li>Student Workbooks</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage1')">Mark Stage 1 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 2 -->
+            <div class="stage" id="stage2">
+                <div class="stage-header" onclick="toggleStage('stage2')">
+                    <h2>Stage 2: Pick Your Cultural Practice <span class="time-estimate">25-30 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage2Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "You're going to focus on ONE specific cultural practice. Not something broad like 'African culture' or 'Asian culture'—we need to get specific. For example, not just 'Asian' but 'Hmong' or 'Korean.' Not just 'African' but 'Yoruba' or 'Zulu.' Not just 'white' but 'Irish' or 'Polish.'"
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students choose one of two paths based on their starting knowledge:</p>
+                        
+                        <div class="path-selector">
+                            <div class="path-card">
+                                <h4>PATH A: I already know my specific roots</h4>
+                                <p>Student can name specific cultural origin (e.g., "Samoan," "Igbo," "Irish from County Cork")</p>
+                                <p style="margin-top: 10px;">→ Student goes directly to choosing a cultural practice to research</p>
+                            </div>
+                            <div class="path-card">
+                                <h4>PATH B: I need help finding my specific roots</h4>
+                                <p>Student starts with broad label (e.g., "Asian," "Hispanic," "white")</p>
+                                <p style="margin-top: 10px;">→ Use guided research to drill down to specific origins</p>
+                                <p style="margin-top: 10px; font-size: 0.9em; color: #999;">Example: "Asian" → "Filipino" → "Tagalog"<br>Example: "white" → "Irish" → specific region in Ireland</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Research Guidance</h3>
+                        <p>Once student has identified specific cultural origin, they choose ONE cultural practice to focus on:</p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>A traditional tool or technology</li>
+                                <li>A food or farming method</li>
+                                <li>An art form or music tradition</li>
+                                <li>A navigation or wayfinding practice</li>
+                                <li>A healing or medicine practice</li>
+                                <li>A governance or decision-making system</li>
+                                <li>A textile or clothing tradition</li>
+                            </ul>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Research questions students should answer:</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>What was it used for?</li>
+                                <li>Why was it important to the community?</li>
+                                <li>How did people learn this practice?</li>
+                                <li>Where did you find this information? (source credibility check)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>Trusted Research Sources to Provide</h4>
+                        <div class="resource-list">
+                            <ul>
+                                <li>University digital archives</li>
+                                <li>Museum websites and collections</li>
+                                <li>Cultural centers and organizations</li>
+                                <li>Published books by members of the community</li>
+                                <li>Documented oral histories</li>
+                            </ul>
+                        </div>
+                        <p style="margin-top: 10px; color: #ff4500;"><strong>Avoid:</strong> Generic tourist websites, cartoons, resort brochures</p>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Identifies specific cultural origin</li>
+                                <li>Names ONE cultural practice to focus on</li>
+                                <li>Completes cultural practice research template</li>
+                                <li>Records sources</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 2 worksheets (pages 5-7)
+                            <br>"Roots Identification" and "Cultural Practice Research Template"
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Access to library or internet for research</li>
+                                <li>List of trusted sources (provide handout or display)</li>
+                                <li>Student Workbooks</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage2')">Mark Stage 2 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 3 -->
+            <div class="stage" id="stage3">
+                <div class="stage-header" onclick="toggleStage('stage3')">
+                    <h2>Stage 3: Name The Problem <span class="time-estimate">20-25 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage3Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Your Freedom Dream shows a future where things are better. But to make that make sense, you need to know: what STOPPED this cultural practice from thriving? What got in the way?"
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Guide students to identify the problem in simple terms. Ask: "What happened to this practice? Why isn't it everywhere anymore?"</p>
+                        <p style="margin-top: 15px;"><strong>Student responses will typically fall into these categories:</strong></p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>1. IT WAS BANNED/MADE ILLEGAL</h4>
+                        <p>Examples: Indigenous languages banned in boarding schools, drumming outlawed during slavery, traditional religions made illegal, cultural practices criminalized</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>2. PEOPLE WERE FORCED OFF THEIR LAND</h4>
+                        <p>Examples: Land taken for plantations/colonization, forced removal/relocation, resources extracted, sacred sites destroyed or taken</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>3. IT WAS CALLED "PRIMITIVE" OR "BACKWARDS"</h4>
+                        <p>Examples: Traditional medicine dismissed as superstition, Indigenous navigation called inferior to GPS, cultural knowledge labeled as "unscientific," traditional governance seen as "uncivilized"</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>4. PEOPLE DIDN'T HAVE RESOURCES/POWER</h4>
+                        <p>Examples: Can't practice traditions when working 16-hour days, can't pass on knowledge if children are taken away, economic systems destroyed traditional ways of life, poverty made traditional practices impossible</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>Critical Question to Push Thinking</h4>
+                        <p><strong>"In your future story, this problem is GONE. How did it get fixed? What changed?"</strong></p>
+                        <p style="margin-top: 10px;">This is the key to avoiding "magical peace" endings. Students must identify:</p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Was land returned?</li>
+                                <li>Was a law changed?</li>
+                                <li>Were resources redistributed?</li>
+                                <li>Did people gain political power?</li>
+                                <li>Was knowledge restored?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Names the specific problem that hurt the cultural practice</li>
+                                <li>Writes 2-3 sentences explaining what happened</li>
+                                <li>Answers: "How did this problem get fixed in the future?"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 3 worksheets (pages 8-9)
+                            <br>"Name The Problem" and "The Fix"
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage3')">Mark Stage 3 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 4 -->
+            <div class="stage" id="stage4">
+                <div class="stage-header" onclick="toggleStage('stage4')">
+                    <h2>Stage 4: Learn From Resistance <span class="time-estimate">30-40 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage4Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "You're not the first person to fight against unfair systems. People have been resisting for hundreds of years. Let's learn from them."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students will read about real resistance movements and choose one that connects to their problem. The workbook contains 12 resistance movement reading passages (1 page each, grade 4 reading level).</p>
+                        
+                        <p style="margin-top: 15px;"><strong>How it works:</strong></p>
+                        <div class="resource-list">
+                            <ol>
+                                <li><strong>Teacher helps student identify which category fits their problem:</strong></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>Fighting against slavery/forced labor →</h4>
+                        <p>Read: Haitian Revolution, Underground Railroad, Maroon Communities</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>Fighting against racist laws →</h4>
+                        <p>Read: Montgomery Bus Boycott, Greensboro Sit-Ins, Anti-Apartheid Movement</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>Fighting to protect land/culture →</h4>
+                        <p>Read: Sokehs Rebellion, Standing Rock, Mauna Kea Protectors</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>Fighting through political organizing →</h4>
+                        <p>Read: Congress of Micronesia, Zapatista Uprising</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>Fighting through cultural preservation →</h4>
+                        <p>Read: Yapese Passive Resistance</p>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Process</h3>
+                        <div class="resource-list">
+                            <ol start="2">
+                                <li>Student reads 2-3 relevant movement summaries from workbook</li>
+                                <li>Student chooses ONE movement to study more deeply</li>
+                                <li>Student identifies the STRATEGY used:
+                                    <ul style="margin-top: 10px;">
+                                        <li>Armed resistance/rebellion</li>
+                                        <li>Boycott/economic pressure</li>
+                                        <li>Passive resistance/cultural preservation</li>
+                                        <li>Political organizing/legislation</li>
+                                        <li>Building alternative systems</li>
+                                        <li>Nonviolent direct action</li>
+                                        <li>Guerrilla warfare</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="key-concepts">
+                        <h3>Example of Application</h3>
+                        <p><strong>Student's problem:</strong> "Hawaiian language was banned in schools"</p>
+                        <p style="margin-top: 10px;"><strong>Reads about:</strong> Yapese passive resistance (cultural preservation)</p>
+                        <p style="margin-top: 10px;"><strong>Strategy identified:</strong> "People kept teaching the language in secret and brought it back when they could"</p>
+                        <p style="margin-top: 10px;"><strong>Application to story:</strong> "In my future, people fought to bring Hawaiian language back to schools and now everyone learns it"</p>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Reads 2-3 resistance movement passages</li>
+                                <li>Chooses one movement</li>
+                                <li>Answers comprehension questions</li>
+                                <li>Identifies the strategy</li>
+                                <li>Explains how this strategy could apply to their future story</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 4 worksheets (pages 9-25)
+                            <br>12 Resistance Movement Reading Passages with comprehension questions
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Reading Passages in Workbook</h3>
+                        <div class="reading-passage-list">
+                            <div class="reading-card">
+                                <h5>Black Resistance</h5>
+                                <p>Haitian Revolution • Underground Railroad • Maroon Communities • Montgomery Bus Boycott • Greensboro Sit-Ins • Anti-Apartheid Movement</p>
+                            </div>
+                            <div class="reading-card">
+                                <h5>Micronesian Resistance</h5>
+                                <p>Sokehs Rebellion • Yapese Passive Resistance • Congress of Micronesia</p>
+                            </div>
+                            <div class="reading-card">
+                                <h5>Other Indigenous</h5>
+                                <p>Standing Rock • Mauna Kea Protectors • Zapatista Uprising</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage4')">Mark Stage 4 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 5 -->
+            <div class="stage" id="stage5">
+                <div class="stage-header" onclick="toggleStage('stage5')">
+                    <h2>Stage 5: Create Your Character <span class="time-estimate">25-30 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage5Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Now you're going to create the main character of your story. This person lives in the future you're imagining."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Guide students through character creation with specific cultural details. Students should create:</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Character Profile Components:</strong></p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>1. NAME</h4>
+                        <p>Research real names from the culture. What does the name mean? Is there a story behind it?</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>2. AGE</h4>
+                        <p>Usually close to student's own age, or young adult. Old enough to take action.</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>3. ROLE IN COMMUNITY</h4>
+                        <p>What do they do? How do they help people? What makes them important?</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>4. SPECIFIC CULTURAL BACKGROUND</h4>
+                        <p>Not "Asian" but "Hmong from Laos." Not "Native American" but "Diné (Navajo)." Be as specific as possible.</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>5. THE ANCESTRAL TOOL/PRACTICE THEY USE</h4>
+                        <p>This is the cultural practice from Stage 2, upgraded for the future</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>6. HOW IT WORKS IN THE FUTURE</h4>
+                        <p>Explain the upgrade. Connect to traditional knowledge. Make it feel culturally grounded, not random tech.</p>
+                    </div>
+
+                    <div class="key-concepts">
+                        <h3>Examples of Upgraded Practices</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li><strong>Traditional drumming →</strong> Sonic drums that can heal or protect</li>
+                                <li><strong>Star navigation →</strong> Bio-luminescent star maps on skin</li>
+                                <li><strong>Taro farming →</strong> Vertical taro farms that clean city rain</li>
+                                <li><strong>Weaving →</strong> Smart textiles that adapt to environment</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Fills in character profile worksheet</li>
+                                <li>Draws or describes their character</li>
+                                <li>Explains how the ancestral practice works in the future</li>
+                                <li>Optional: If using AI tools, applies "Creative Director" principles</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 5 worksheet (page 26)
+                            <br>"Character Profile"
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Student Workbooks</li>
+                                <li>Drawing materials OR access to AI image tools (optional)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage5')">Mark Stage 5 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 6 -->
+            <div class="stage" id="stage6">
+                <div class="stage-header" onclick="toggleStage('stage6')">
+                    <h2>Stage 6: Create Your World <span class="time-estimate">25-30 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage6Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Your character lives somewhere specific in the future. Where is it? What does it look like?"
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students choose a real place and imagine it transformed.</p>
+                        <p style="margin-top: 15px;"><strong>World-Building Components:</strong></p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>1. SPECIFIC LOCATION</h4>
+                        <p>Choose a real place: a city, island, valley, neighborhood. Be specific: not "Hawaii" but "Mānoa Valley, Oʻahu." This grounds the story in reality.</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>2. SENSORY DETAILS</h4>
+                        <p>What changed about the environment? What does it SMELL like? What does it SOUND like? What does the LIGHT look like?</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>3. HOW THIS REFLECTS CULTURAL VALUES</h4>
+                        <p>What values are visible in how the place is organized? How do people move through space differently? What's prioritized?</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>4. CRITICAL: WHAT JUSTICE HAPPENED?</h4>
+                        <p><strong>This is the most important question.</strong></p>
+                        <p style="margin-top: 10px;"><strong>Teacher reminder:</strong> "This isn't just 'everyone magically gets along.' Something specific CHANGED to make this possible. What was it?"</p>
+                        <p style="margin-top: 10px;"><strong>Students must answer:</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Was land returned to Indigenous peoples?</li>
+                                <li>Were resources redistributed?</li>
+                                <li>Did laws change?</li>
+                                <li>Did people receive reparations?</li>
+                                <li>Were colonial structures dismantled?</li>
+                                <li>How did power shift?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Describes the specific location</li>
+                                <li>Fills in sensory details (smell, sound, light)</li>
+                                <li>Explains how it reflects cultural values</li>
+                                <li>Answers the justice question (what changed?)</li>
+                                <li>Draws or finds images</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 6 worksheet (page 27)
+                            <br>"World Building"
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Student Workbooks</li>
+                                <li>Art supplies OR access to image search</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage6')">Mark Stage 6 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 7 -->
+            <div class="stage" id="stage7">
+                <div class="stage-header" onclick="toggleStage('stage7')">
+                    <h2>Stage 7: Map Your Story <span class="time-estimate">20-25 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage7Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Before we write the full story, let's make a map. A story map has three parts: Beginning, Middle, and End."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Guide students through creating a simple story map. This is a visual planning tool that will become the outline for their written story.</p>
+                        <p style="margin-top: 15px;"><strong>3-Part Story Map Structure:</strong></p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>PART 1: THE BEGINNING (The Normal)</h4>
+                        <p><strong>Questions to ask:</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>What is life like in your character's future world?</li>
+                                <li>What is your character doing when the story starts?</li>
+                                <li>Everything seems okay at first—what does "normal" look like?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>PART 2: THE MIDDLE (The Problem & Action)</h4>
+                        <p><strong>Questions to ask:</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>What goes wrong? (conflict appears)</li>
+                                <li>Why does this threaten the peace or the community?</li>
+                                <li>What does your character DO about it?</li>
+                                <li>How do they use the upgraded ancestral practice to help?</li>
+                                <li>What strategy do they use? (inspired by resistance movement)</li>
+                                <li>Is anything hard about solving this problem?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>PART 3: THE END (The Resolution)</h4>
+                        <p><strong>Questions to ask:</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>How is the problem solved?</li>
+                                <li>What's different now?</li>
+                                <li>How did the ancestral practice save the day?</li>
+                                <li>How did the resistance strategy work in this situation?</li>
+                                <li>What did the character learn?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="teacher-check">
+                        <h3>Teacher Checks</h3>
+                        <p>After student completes map, verify:</p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>✓ Does the solution use the ancestral practice from Stage 2?</li>
+                                <li>✓ Does the solution reflect the resistance strategy from Stage 4?</li>
+                                <li>✓ Is it clear what changed? (not just "everyone is happy now")</li>
+                                <li>✓ Does the story show collective action, not just one hero?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Creates a 3-box story map</li>
+                                <li>Each box has drawings and/or 2-3 sentences</li>
+                                <li>Uses the map as a planning tool</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 7 worksheet (page 28)
+                            <br>"Story Map" (3-part visual planner)
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Student Workbooks</li>
+                                <li>Pencils, markers, or colored pencils</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage7')">Mark Stage 7 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 8 -->
+            <div class="stage" id="stage8">
+                <div class="stage-header" onclick="toggleStage('stage8')">
+                    <h2>Stage 8: Get Feedback (Ancestral Check) <span class="time-estimate">Variable</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage8Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Before you write your full story, you need to check with someone who knows about the culture you're researching. We want to make sure you're using cultural practices respectfully."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students share their character and story map with a cultural validator. This is a critical step to ensure cultural integrity and avoid appropriation or misrepresentation.</p>
+                        <p style="margin-top: 15px;"><strong>Validation Options:</strong></p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>OPTION A: ELDER/FAMILY MEMBER</h4>
+                        <p>Student shows character drawing and story map to family member or community elder</p>
+                        <p style="margin-top: 10px;"><strong>Student asks:</strong> "Does this feel respectful? Should I change anything?"</p>
+                        <p style="margin-top: 10px; color: #999;">Best for students researching their own heritage</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>OPTION B: TEACHER/CULTURAL EXPERT</h4>
+                        <p>Student presents to teacher or invited cultural expert</p>
+                        <p style="margin-top: 10px;">Gets specific feedback on cultural accuracy</p>
+                        <p style="margin-top: 10px; color: #999;">Teacher may need to connect student with appropriate cultural consultant</p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>OPTION C: TRUSTED SOURCE CHECK</h4>
+                        <p>Student finds published source (book, museum website, cultural organization)</p>
+                        <p style="margin-top: 10px;">Checks that their use aligns with cultural values</p>
+                        <p style="margin-top: 10px;">Verifies they haven't misrepresented anything</p>
+                    </div>
+
+                    <div class="teacher-check">
+                        <h3>What to Look For in Validation</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>✓ Is the cultural practice accurately represented?</li>
+                                <li>✓ Are sacred or restricted practices being used appropriately?</li>
+                                <li>✓ Does the story honor the community rather than stereotype it?</li>
+                                <li>✓ Are names, places, and terms used correctly?</li>
+                                <li>✓ Would members of this community feel respected by this story?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Records who they consulted</li>
+                                <li>Documents feedback received</li>
+                                <li>Makes any necessary changes</li>
+                                <li>Gets approval to proceed</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 8 worksheet (page 29)
+                            <br>"Validation" checklist
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Student Workbooks</li>
+                                <li>Access to cultural validators (family, community members, experts)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage8')">Mark Stage 8 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 9 -->
+            <div class="stage" id="stage9">
+                <div class="stage-header" onclick="toggleStage('stage9')">
+                    <h2>Stage 9: Write Your Story <span class="time-estimate">45-60 min</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage9Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Now you're ready to write your Freedom Dream story!"
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students use their story map to write a complete narrative.</p>
+                        <p style="margin-top: 15px;"><strong>Story Guidelines:</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li><strong>LENGTH:</strong> 2-4 pages (500-750 words)</li>
+                                <li><strong>STRUCTURE:</strong> Use story map as the outline
+                                    <ul style="margin-top: 5px;">
+                                        <li>Beginning: Introduce character and world</li>
+                                        <li>Middle: Present problem and show action</li>
+                                        <li>End: Resolve and show what changed</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="teacher-check">
+                        <h3>Story MUST INCLUDE:</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Sensory details (what you see, hear, smell, feel)</li>
+                                <li>Specific cultural elements</li>
+                                <li>Clear connection between problem and solution</li>
+                                <li>The ancestral practice as the key to solving the problem</li>
+                                <li>Evidence of the resistance strategy in action</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="path-selector">
+                        <div class="path-card">
+                            <h4>ANALOG WRITERS</h4>
+                            <div class="resource-list">
+                                <ul>
+                                    <li>Write by hand or type</li>
+                                    <li>Focus on getting ideas down first</li>
+                                    <li>Don't worry about perfect grammar in the first draft</li>
+                                    <li>Revise after completing full draft</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="path-card">
+                            <h4>AI-ASSISTED WRITERS</h4>
+                            <p><strong>Important rules if using AI:</strong></p>
+                            <div class="resource-list">
+                                <ul>
+                                    <li>You are the Creative Director, AI is the tool</li>
+                                    <li>Do NOT ask AI to "write the story"</li>
+                                    <li>Use AI to help with specific scenes or descriptions</li>
+                                    <li>You must write the outline and control the story</li>
+                                    <li>AI can help with word choice, descriptions, dialogue</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Writing Process</h3>
+                        <div class="resource-list">
+                            <ol>
+                                <li>Write a rough draft using story map</li>
+                                <li>Read it aloud to yourself</li>
+                                <li>Revise for clarity and detail</li>
+                                <li>Check: Does this honor the culture? Is the justice clear?</li>
+                                <li>Final polish</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Writes complete story draft (2-4 pages)</li>
+                                <li>Uses story map as guide</li>
+                                <li>Includes all required elements</li>
+                                <li>Revises based on feedback</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 9 (page 30)
+                            <br>Writing prompt and space for notes (write on separate paper or computer)
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Workbook or separate paper/computer for writing</li>
+                                <li>Story map from Stage 7</li>
+                                <li>Optional: Access to AI writing tools (with teacher guidance)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage9')">Mark Stage 9 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 10 -->
+            <div class="stage" id="stage10">
+                <div class="stage-header" onclick="toggleStage('stage10')">
+                    <h2>Stage 10: Create Your Final Artifact <span class="time-estimate">2-4 sessions</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage10Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Your story is written! Now you're going to turn it into something you can share with others."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students choose one format for their final project. The goal is to create a polished, shareable artifact that brings their Freedom Dream to life.</p>
+                        <p style="margin-top: 15px;"><strong>Artifact Format Options:</strong></p>
+                    </div>
+
+                    <div class="artifact-options">
+                        <div class="artifact-card">
+                            <h5>1. ILLUSTRATED BOOK</h5>
+                            <p>6-8 pages with illustrations and text. Can be hand-drawn or digital. Bound or stapled. Includes cover with title and author name.</p>
+                        </div>
+                        <div class="artifact-card">
+                            <h5>2. COMIC/GRAPHIC STORY</h5>
+                            <p>Story told in comic panels. Speech bubbles and illustrations. Visual storytelling. 4-8 pages.</p>
+                        </div>
+                        <div class="artifact-card">
+                            <h5>3. AUDIO STORY/PODCAST</h5>
+                            <p>Record yourself reading the story. Add sound effects or music (optional). 5-10 minutes. Include introduction explaining the project.</p>
+                        </div>
+                        <div class="artifact-card">
+                            <h5>4. VIDEO SHORT</h5>
+                            <p>Act out scenes OR create slideshow with narration. 3-5 minutes. Can use simple video editing tools. Include credits.</p>
+                        </div>
+                        <div class="artifact-card">
+                            <h5>5. DIGITAL STORY</h5>
+                            <p>Slideshow with images and text. Can use Canva, Google Slides, PowerPoint. Include visual elements. 8-12 slides.</p>
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Creation Process</h3>
+                        <p><strong>Sessions 1-2: Plan and begin creating</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Choose format</li>
+                                <li>Gather materials</li>
+                                <li>Start production</li>
+                            </ul>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Sessions 3-4: Complete and polish</strong></p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Finish artifact</li>
+                                <li>Revise and refine</li>
+                                <li>Prepare for sharing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="teacher-check">
+                        <h3>Teacher Support</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Help with technical aspects (recording, editing, binding)</li>
+                                <li>Provide materials and tools</li>
+                                <li>Give feedback on drafts</li>
+                                <li>Celebrate progress</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does (In Workbook)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Chooses artifact format</li>
+                                <li>Creates polished final version</li>
+                                <li>Completes artifact over 2-4 sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 10 worksheet (page 31)
+                            <br>"Final Artifact Planning"
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed (varies by format)</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Art supplies (paper, markers, colored pencils)</li>
+                                <li>Bookbinding materials (stapler, cardstock, yarn)</li>
+                                <li>Recording equipment (phone, tablet, computer)</li>
+                                <li>Video editing software (optional)</li>
+                                <li>Presentation software (Google Slides, Canva, PowerPoint)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage10')">Mark Stage 10 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAGE 11 -->
+            <div class="stage" id="stage11">
+                <div class="stage-header" onclick="toggleStage('stage11')">
+                    <h2>Stage 11: Share It <span class="time-estimate">Variable</span></h2>
+                    <div class="stage-status">
+                        <span class="status-badge status-not-started" id="stage11Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="stage-content">
+
+                    <div class="teacher-script">
+                        <h3>What to Say to Students</h3>
+                        <div class="script-text">
+                            "Your Freedom Dream is ready! Now you share it with the world."
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Teacher Instruction</h3>
+                        <p>Students present their work and complete a distribution mission. This is about getting Freedom Dreams out into the community, not just keeping them in the classroom.</p>
+                        <p style="margin-top: 15px;"><strong>Sharing Options:</strong></p>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>IN-SCHOOL</h4>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Present to class</li>
+                                <li>Present to younger students</li>
+                                <li>Display in school library</li>
+                                <li>Submit to school literary magazine or website</li>
+                                <li>Include in end-of-year showcase</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>FAMILY/COMMUNITY</h4>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Share with family members</li>
+                                <li>Present at family/community event</li>
+                                <li>Give as gift to elder who helped with validation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>DIGITAL</h4>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Post on class website or blog</li>
+                                <li>Create a class anthology (digital or printed)</li>
+                                <li>Share via school social media (with permission)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="category-box">
+                        <h4>COLLECTIVE CELEBRATION</h4>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Host a Freedom Dreaming Gallery Walk</li>
+                                <li>Create a class book of all stories</li>
+                                <li>Organize a community reading event</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="teacher-action">
+                        <h3>Reflection Component</h3>
+                        <p>After sharing, students complete reflection questions:</p>
+                        <div class="resource-list">
+                            <ul>
+                                <li>How did it feel to share your Freedom Dream?</li>
+                                <li>What did you learn about the culture you researched?</li>
+                                <li>What did you learn from the resistance movement you studied?</li>
+                                <li>Do you think this future is possible? What would it take to build it?</li>
+                                <li>How did people react to your story?</li>
+                                <li>What would you do differently if you made another Freedom Dream?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="student-action">
+                        <h3>Student Does</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Shares work with at least one audience</li>
+                                <li>Receives feedback</li>
+                                <li>Completes reflection questions in workbook</li>
+                                <li>Optional: Begins planning next Freedom Dream story</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="workbook-ref">
+                        <div>
+                            <strong>Workbook Reference:</strong> Stage 11 worksheet (pages 32-33)
+                            <br>"Sharing & Reflection"
+                        </div>
+                    </div>
+
+                    <div class="materials-box">
+                        <h3>Materials Needed</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li>Completed artifacts</li>
+                                <li>Presentation space</li>
+                                <li>Workbook for reflection</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markStageComplete('stage11')">Mark Stage 11 Complete</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CELEBRATION -->
+        <div class="celebration" id="celebrationSection" style="display: none; background: linear-gradient(135deg, rgba(46, 213, 115, 0.2) 0%, rgba(244, 162, 97, 0.2) 100%); border: 2px solid #2ed573; padding: 30px; border-radius: 15px; text-align: center; margin: 30px 0;">
+            <h3 style="color: #2ed573; font-size: 1.8em; margin-bottom: 15px;">Curriculum Complete!</h3>
+            <p style="font-size: 1.2em; margin: 15px 0;">Your students have completed their Freedom Dreaming journey. They have imagined worlds where their people don't just survive—they THRIVE.</p>
+            <p style="margin: 15px 0;">Their visions are now in the world. This is the work.</p>
+            <p style="font-style: italic; margin-top: 20px; color: #f4a261;">"If you can't imagine it, you can't build it." - Dr. Bettina Love</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>This curriculum is inspired by Dr. Bettina Love's concept of Freedom Dreaming from her books:<br>
+        <em>"We Want to Do More Than Survive: Abolitionist Teaching and the Pursuit of Educational Freedom"</em><br>
+        <em>"Punished for Dreaming: How School Reform Harms Black Children and How We Heal"</em></p>
+        <p style="margin-top: 15px;">Life Space Education | <a href="mailto:lifespaceeducation@gmail.com">lifespaceeducation@gmail.com</a></p>
+    </footer>
+
+    <!-- RESOURCE PORTAL -->
+    <div class="resource-portal">
+        <button class="portal-button" onclick="togglePortal()">STAGES</button>
+    </div>
+
+    <div class="portal-panel" id="portalPanel">
+        <button class="close-portal" onclick="togglePortal()">×</button>
+        <h2 style="color: #e94560; margin-bottom: 20px;">Stage Navigator</h2>
+        <p style="margin-bottom: 20px;">Quick access to all 11 teaching stages.</p>
+
+        <div class="stage-card" onclick="navigateToStage('stage1')">
+            <h4>Stage 1: Understanding Freedom Dreaming</h4>
+            <p>Introduction to Afrofuturism & Indigenous Futurism</p>
+            <span class="stage-status-text not-started" id="stage1NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage2')">
+            <h4>Stage 2: Pick Your Cultural Practice</h4>
+            <p>Research specific cultural roots</p>
+            <span class="stage-status-text not-started" id="stage2NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage3')">
+            <h4>Stage 3: Name The Problem</h4>
+            <p>Identify what stopped the practice</p>
+            <span class="stage-status-text not-started" id="stage3NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage4')">
+            <h4>Stage 4: Learn From Resistance</h4>
+            <p>Study real resistance movements</p>
+            <span class="stage-status-text not-started" id="stage4NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage5')">
+            <h4>Stage 5: Create Your Character</h4>
+            <p>Design protagonist with ancestral tech</p>
+            <span class="stage-status-text not-started" id="stage5NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage6')">
+            <h4>Stage 6: Create Your World</h4>
+            <p>Build the future setting</p>
+            <span class="stage-status-text not-started" id="stage6NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage7')">
+            <h4>Stage 7: Map Your Story</h4>
+            <p>Create 3-part story map</p>
+            <span class="stage-status-text not-started" id="stage7NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage8')">
+            <h4>Stage 8: Get Feedback</h4>
+            <p>Cultural validation check</p>
+            <span class="stage-status-text not-started" id="stage8NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage9')">
+            <h4>Stage 9: Write Your Story</h4>
+            <p>Draft the Freedom Dream narrative</p>
+            <span class="stage-status-text not-started" id="stage9NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage10')">
+            <h4>Stage 10: Create Final Artifact</h4>
+            <p>Transform story into shareable format</p>
+            <span class="stage-status-text not-started" id="stage10NavStatus">Not Started</span>
+        </div>
+
+        <div class="stage-card" onclick="navigateToStage('stage11')">
+            <h4>Stage 11: Share It</h4>
+            <p>Present and reflect</p>
+            <span class="stage-status-text not-started" id="stage11NavStatus">Not Started</span>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let state = {
+            completedStages: []
+        };
+
+        // Load saved state
+        function loadState() {
+            const saved = localStorage.getItem('ancestralFuturesMSTeacherState');
+            if (saved) {
+                state = JSON.parse(saved);
+                updateUI();
+            }
+        }
+
+        // Save state
+        function saveState() {
+            localStorage.setItem('ancestralFuturesMSTeacherState', JSON.stringify(state));
+        }
+
+        // Toggle stage
+        function toggleStage(stageId) {
+            const stage = document.getElementById(stageId);
+            stage.classList.toggle('expanded');
+        }
+
+        // Navigate to stage (from portal)
+        function navigateToStage(stageId) {
+            togglePortal();
+            const stage = document.getElementById(stageId);
+            if (stage) {
+                stage.classList.add('expanded');
+                stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Mark stage complete
+        function markStageComplete(stageId) {
+            if (!state.completedStages.includes(stageId)) {
+                state.completedStages.push(stageId);
+            }
+            
+            // Update main status badge
+            const statusBadge = document.getElementById(stageId + 'Status');
+            statusBadge.textContent = 'Complete';
+            statusBadge.className = 'status-badge status-complete';
+            
+            // Update nav status
+            const navStatus = document.getElementById(stageId + 'NavStatus');
+            if (navStatus) {
+                navStatus.textContent = 'Complete';
+                navStatus.className = 'stage-status-text complete';
+            }
+            
+            // Update nav card
+            const stageCards = document.querySelectorAll('.stage-card');
+            stageCards.forEach(card => {
+                if (card.onclick && card.onclick.toString().includes(stageId)) {
+                    card.classList.add('completed');
+                }
+            });
+            
+            updateProgress();
+            saveState();
+            
+            if (state.completedStages.length === 11) {
+                document.getElementById('celebrationSection').style.display = 'block';
+                document.getElementById('celebrationSection').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const total = 11;
+            const completed = state.completedStages.length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressFill').textContent = percentage + '%';
+            document.getElementById('completedStages').textContent = completed;
+        }
+
+        // Toggle portal
+        function togglePortal() {
+            const panel = document.getElementById('portalPanel');
+            panel.classList.toggle('open');
+        }
+
+        // Update UI from saved state
+        function updateUI() {
+            state.completedStages.forEach(stageId => {
+                const statusBadge = document.getElementById(stageId + 'Status');
+                if (statusBadge) {
+                    statusBadge.textContent = 'Complete';
+                    statusBadge.className = 'status-badge status-complete';
+                }
+                
+                const navStatus = document.getElementById(stageId + 'NavStatus');
+                if (navStatus) {
+                    navStatus.textContent = 'Complete';
+                    navStatus.className = 'stage-status-text complete';
+                }
+            });
+            
+            updateProgress();
+            
+            if (state.completedStages.length === 11) {
+                document.getElementById('celebrationSection').style.display = 'block';
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+        });
+    </script>
+</body>
+</html>
